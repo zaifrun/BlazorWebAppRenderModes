@@ -1,0 +1,26 @@
+﻿@page "/"
+@using BlazorAppWebApp.Client.Models
+
+
+@*
+
+@rendermode InteractiveAuto
+
+*@
+
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+<br />
+
+@customer.Id @customer.Name
+
+
+@code {
+    Customer customer = new Customer("1","martin");
+   
+
+}

@@ -1,0 +1,55 @@
+﻿@page "/counter"
+
+@* 
+    
+Hvis ingen rendermode angives, så er default statisk server - dvs. ingen interaktivitet med user 
+
+*@
+
+
+
+@* auto - vælger selv, som udgangspunkt første gang så server render, derefter client render på næste load *@
+
+@*
+@rendermode InteractiveAuto
+
+
+@* Renders på client ved brug af webassembly *@
+
+@*
+
+@rendermode InteractiveWebAssembly
+*@
+
+
+
+
+@* giver interaktivitet - render på server *@
+@*
+
+@rendermode InteractiveServer
+
+*@
+
+
+@rendermode InteractiveWebAssembly
+
+
+
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}
